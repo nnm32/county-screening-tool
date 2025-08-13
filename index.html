@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>County Screening Tool</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- PapaParse for CSV parsing (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Counties: High Obesity + Low Mammography</h1>
+    <p>Upload a CSV with columns: <code>county</code>, <code>state</code>, <code>obesity_rate</code>, <code>mammography_rate</code>.</p>
+  </header>
+
+  <section class="controls">
+    <label>CSV file:
+      <input type="file" id="csvFile" accept=".csv" />
+    </label>
+
+    <div class="thresholds">
+      <label>Obesity ≥ (%):
+        <input type="number" id="obesityMin" value="35" step="0.1" />
+      </label>
+      <label>Mammography ≤ (%):
+        <input type="number" id="mammMax" value="60" step="0.1" />
+      </label>
+      <button id="analyzeBtn">Analyze</button>
+      <button id="downloadBtn" disabled>Download results (CSV)</button>
+    </div>
+  </section>
+
+  <section id="summary"></section>
+  <section id="results"></section>
+
+  <footer>
+    <p>Tip: sort by clicking a column header.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
